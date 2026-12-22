@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1757c2">
+<title>CV EXPRESS — Créateur de CV</title>
+<style>
+:root{--blue:#1757c2;--blue2:#2878ee;--ink:#17243a;--muted:#64748b;--line:#dce5f1;--bg:#f3f7fc;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#12449c,#2878ee);color:#fff;padding:16px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:23px;font-weight:900;letter-spacing:.7px}.brand span{color:#c5ddff}header p{margin:4px 0 0;font-size:12px;color:#e3eeff}
+select,button,input,textarea{font:inherit}header select{border:0;border-radius:8px;padding:9px;color:#174b9e;background:#fff}
+main{max-width:1180px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(290px,1fr) minmax(290px,1fr);gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 7px 24px #173b6b0c}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:16px;color:#174da7;margin:22px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.sub{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+label{display:block;font-size:12px;font-weight:700;color:#43536a;margin:0 0 5px}
+input,textarea{width:100%;border:1px solid #d6e0ed;border-radius:8px;padding:10px;margin-bottom:11px;background:#fbfdff;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px #2878ee18}textarea{min-height:72px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#eaf2ff;color:#174da7}.light{background:#eef2f7;color:#43536a}.small{padding:7px 10px;font-size:12px}
+.blockhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.blockhead h2{flex:1}.entry{border:1px solid #e0e8f2;border-radius:10px;padding:12px;margin:10px 0;background:#fbfdff}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.preview{position:sticky;top:12px;align-self:start}.previewtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-weight:700}
+.paper{background:var(--paper);min-height:760px;padding:40px 38px;border:1px solid #e4eaf2;box-shadow:0 8px 28px #142f5012;overflow-wrap:anywhere}
+.cvhead{border-bottom:4px solid var(--blue);padding-bottom:19px;margin-bottom:22px}.cvname{font-size:30px;font-weight:800;color:var(--blue);line-height:1.1;margin-bottom:7px}.cvrole{font-size:15px;font-weight:700;color:#34445b;margin-bottom:10px}.contact{font-size:10px;line-height:1.7;color:#617087}
+.cvsection{margin:19px 0}.cvsection h3{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);border-bottom:1px solid #dbe6f4;padding-bottom:7px;margin:0 0 9px}.cvsection p{font-size:11px;line-height:1.55;color:#3d4a5e;margin:0;white-space:pre-wrap}.cvitem{margin:0 0 12px}.cvitem b{font-size:11px}.cvitem small{display:block;font-size:9px;color:#6d7b8e;margin:3px 0}.cvitem p{font-size:10px;line-height:1.5;white-space:pre-wrap}
+.paper.template-minimal .cvhead{border:0}.paper.template-minimal .cvname{color:#17243a}.paper.template-classic .cvhead{text-align:center}.paper.template-classic .contact{text-align:center}
+.paper.template-sidebar{border-left:13px solid var(--blue)}.paper.template-sidebar .cvname{font-size:27px}
+.note{font-size:11px;color:#68778c;line-height:1.5;margin-top:12px}
+footer{text-align:center;color:#78869a;font-size:11px;padding:18px}
+@media(max-width:780px){main{grid-template-columns:1fr}.preview{position:static}.paper{min-height:620px;padding:28px 23px}header{padding:14px 17px}}
+@media print{body{background:#fff}header,.formpanel,footer,.previewtop,.note{display:none!important}main{display:block;margin:0;padding:0;max-width:none}.preview,.panel{border:0;box-shadow:none;padding:0}.paper{border:0;box-shadow:none;min-height:0;padding:15mm 14mm}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">CV <span>EXPRESS</span></div><p id="tagline">Votre carrière commence ici.</p></div><select id="lang" aria-label="Language"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option></select></header>
+<main>
+<section class="panel formpanel">
+<h1 id="title">Créez votre CV professionnel</h1><p class="sub" id="subtitle">Ajoutez vos informations et choisissez un modèle. L'aperçu se met à jour automatiquement.</p>
+<h2 id="personal">Informations personnelles</h2>
+<label id="nameL" for="name">Nom complet</label><input id="name" placeholder="Ex. Amadou Bah">
+<label id="roleL" for="role">Poste recherché</label><input id="role" placeholder="Ex. Assistant commercial">
+<div class="two"><div><label id="emailL" for="email">E-mail</label><input id="email" type="email" placeholder="nom@email.com"></div><div><label id="phoneL" for="phone">Téléphone</label><input id="phone" placeholder="+224 ..."></div></div>
+<div class="two"><div><label id="cityL" for="city">Ville / Pays</label><input id="city" placeholder="Conakry, Guinée"></div><div><label id="webL" for="website">Site / LinkedIn</label><input id="website" placeholder="linkedin.com/in/..."></div></div>
+<h2 id="profile">Profil professionnel</h2><label id="profileL" for="summary">Présentation</label><textarea id="summary" placeholder="Présentez votre parcours et vos points forts..."></textarea>
+<div class="blockhead"><h2 id="expTitle">Expériences</h2><button class="secondary small" id="addExp" type="button">+ Ajouter</button></div>
+<div id="experiences"></div>
+<div class="blockhead"><h2 id="eduTitle">Formations</h2><button class="secondary small" id="addEdu" type="button">+ Ajouter</button></div>
+<div id="educations"></div>
+<h2 id="skillsTitle">Compétences</h2><label id="skillsL" for="skills">Séparez par des virgules</label><textarea id="skills" placeholder="Organisation, service client, informatique..."></textarea>
+<h2 id="langTitle">Langues</h2><label id="spokenL" for="spoken">Langues et niveaux</label><input id="spoken" placeholder="Français (courant), anglais (intermédiaire)">
+<h2 id="designTitle">Apparence du CV</h2><label id="templateL" for="template">Choisir un modèle</label><select id="template" style="width:100%;padding:10px;border:1px solid #d6e0ed;border-radius:8px;background:#fff;margin-bottom:10px"><option value="modern">Moderne</option><option value="classic">Classique</option><option value="minimal">Minimaliste</option><option value="sidebar">Bande latérale</option></select>
+<div class="actions"><button class="primary" id="pdf">Télécharger en PDF</button><button class="secondary" id="sample">Charger un exemple</button><button class="light" id="clear">Effacer</button></div>
+<p class="note" id="privacy">Vos informations sont conservées localement dans ce navigateur pour faciliter la reprise. Elles ne sont pas envoyées à un serveur. Évitez les informations sensibles sur un appareil partagé.</p>
+</section>
+<section class="preview">
+<div class="previewtop"><span id="previewTitle">Aperçu du CV</span><span style="font-size:11px;color:#728198">FORMAT A4</span></div>
+<div class="paper template-modern" id="paper">
+<div class="cvhead"><div class="cvname" id="pName">Votre nom</div><div class="cvrole" id="pRole">Poste recherché</div><div class="contact" id="pContact">E-mail · Téléphone · Ville</div></div>
+<div class="cvsection"><h3 id="pProfileTitle">Profil</h3><p id="pSummary">Votre présentation professionnelle apparaîtra ici.</p></div>
+<div class="cvsection"><h3 id="pExpTitle">Expériences</h3><div id="pExperiences"></div></div>
+<div class="cvsection"><h3 id="pEduTitle">Formation</h3><div id="pEducations"></div></div>
+<div class="cvsection"><h3 id="pSkillsTitle">Compétences</h3><p id="pSkills">Vos compétences apparaîtront ici.</p></div>
+<div class="cvsection"><h3 id="pLangTitle">Langues</h3><p id="pSpoken">Vos langues apparaîtront ici.</p></div>
+</div>
+<p class="note" id="printHint">Pour créer le PDF, choisissez « Enregistrer au format PDF » dans les options d'impression.</p>
+</section></main><footer>© 2026 CV EXPRESS · Créez votre avenir.</footer>
+<script>
+const T={
+fr:{tagline:"Votre carrière commence ici.",title:"Créez votre CV professionnel",subtitle:"Ajoutez vos informations et choisissez un modèle. L'aperçu se met à jour automatiquement.",personal:"Informations personnelles",nameL:"Nom complet",roleL:"Poste recherché",emailL:"E-mail",phoneL:"Téléphone",cityL:"Ville / Pays",webL:"Site / LinkedIn",profile:"Profil professionnel",profileL:"Présentation",expTitle:"Expériences",eduTitle:"Formations",skillsTitle:"Compétences",skillsL:"Séparez par des virgules",langTitle:"Langues",spokenL:"Langues et niveaux",designTitle:"Apparence du CV",templateL:"Choisir un modèle",pdf:"Télécharger en PDF",sample:"Charger un exemple",clear:"Effacer",privacy:"Vos informations sont conservées localement dans ce navigateur pour faciliter la reprise. Elles ne sont pas envoyées à un serveur. Évitez les informations sensibles sur un appareil partagé.",previewTitle:"Aperçu du CV",pProfileTitle:"Profil",pExpTitle:"Expériences",pEduTitle:"Formation",pSkillsTitle:"Compétences",pLangTitle:"Langues",printHint:"Pour créer le PDF, choisissez « Enregistrer au format PDF » dans les options d'impression.",add:"+ Ajouter",remove:"Supprimer",yourName:"Votre nom",yourRole:"Poste recherché",contact:"E-mail · Téléphone · Ville",summary:"Votre présentation professionnelle apparaîtra ici.",skills:"Vos compétences apparaîtront ici.",spoken:"Vos langues apparaîtront ici.",job:"Poste — Entreprise",dates:"Dates · Lieu",description:"Missions et réalisations",degree:"Diplôme — Établissement",eduDates:"Dates · Lieu",confirm:"Effacer toutes les informations ?",loaded:"Exemple chargé.",templateNames:["Moderne","Classique","Minimaliste","Bande latérale"]},
+en:{tagline:"Your career starts here.",title:"Build your professional CV",subtitle:"Add your details and choose a template. The preview updates automatically.",personal:"Personal information",nameL:"Full name",roleL:"Target job title",emailL:"Email",phoneL:"Phone",cityL:"City / Country",webL:"Website / LinkedIn",profile:"Professional profile",profileL:"Summary",expTitle:"Work experience",eduTitle:"Education",skillsTitle:"Skills",skillsL:"Separate items with commas",langTitle:"Languages",spokenL:"Languages and proficiency",designTitle:"CV design",templateL:"Choose a template",pdf:"Download PDF",sample:"Load sample",clear:"Clear",privacy:"Your information is stored locally in this browser for convenience. It is not sent to a server. Avoid sensitive information on shared devices.",previewTitle:"CV preview",pProfileTitle:"Profile",pExpTitle:"Experience",pEduTitle:"Education",pSkillsTitle:"Skills",pLangTitle:"Languages",printHint:"To create your PDF, choose “Save as PDF” in the print options.",add:"+ Add",remove:"Remove",yourName:"Your name",yourRole:"Target job title",contact:"Email · Phone · City",summary:"Your professional summary will appear here.",skills:"Your skills will appear here.",spoken:"Your languages will appear here.",job:"Job title — Company",dates:"Dates · Location",description:"Responsibilities and achievements",degree:"Degree — Institution",eduDates:"Dates · Location",confirm:"Clear all information?",loaded:"Sample loaded.",templateNames:["Modern","Classic","Minimal","Sidebar"]},
+es:{tagline:"Tu carrera empieza aquí.",title:"Crea tu CV profesional",subtitle:"Añade tus datos y elige una plantilla. La vista previa se actualiza automáticamente.",personal:"Información personal",nameL:"Nombre completo",roleL:"Puesto deseado",emailL:"Correo electrónico",phoneL:"Teléfono",cityL:"Ciudad / País",webL:"Sitio web / LinkedIn",profile:"Perfil profesional",profileL:"Presentación",expTitle:"Experiencia laboral",eduTitle:"Formación",skillsTitle:"Competencias",skillsL:"Separa los elementos con comas",langTitle:"Idiomas",spokenL:"Idiomas y niveles",designTitle:"Diseño del CV",templateL:"Elegir plantilla",pdf:"Descargar PDF",sample:"Cargar ejemplo",clear:"Borrar",privacy:"Tu información se guarda localmente en este navegador para facilitar su recuperación. No se envía a un servidor. Evita datos sensibles en dispositivos compartidos.",previewTitle:"Vista previa del CV",pProfileTitle:"Perfil",pExpTitle:"Experiencia",pEduTitle:"Formación",pSkillsTitle:"Competencias",pLangTitle:"Idiomas",printHint:"Para crear el PDF, elige «Guardar como PDF» en las opciones de impresión.",add:"+ Añadir",remove:"Eliminar",yourName:"Tu nombre",yourRole:"Puesto deseado",contact:"Correo · Teléfono · Ciudad",summary:"Tu perfil profesional aparecerá aquí.",skills:"Tus competencias aparecerán aquí.",spoken:"Tus idiomas aparecerán aquí.",job:"Puesto — Empresa",dates:"Fechas · Lugar",description:"Funciones y logros",degree:"Título — Institución",eduDates:"Fechas · Lugar",confirm:"¿Borrar toda la información?",loaded:"Ejemplo cargado.",templateNames:["Moderna","Clásica","Minimalista","Barra lateral"]}
+};
+let lang="fr", expCount=0, eduCount=0;
+const $=id=>document.getElementById(id), val=id=>$(id).value.trim();
+function addEntry(type,data={}){
+ const isExp=type==="exp", id=(isExp?"exp":"edu")+(isExp?++expCount:++eduCount), host=$(isExp?"experiences":"educations"), t=T[lang];
+ const div=document.createElement("div");div.className="entry";div.dataset.id=id;div.dataset.type=type;
+ const a=document.createElement("input"),b=document.createElement("input"),c=document.createElement(isExp?"textarea":"input");
+ a.placeholder=isExp?t.job:t.degree;b.placeholder=isExp?t.dates:t.eduDates;c.placeholder=isExp?t.description:t.eduDates;
+ a.value=data.title||"";b.value=data.meta||"";c.value=data.desc||"";
+ [a,b,c].forEach((el,i)=>{el.id=id+"_"+i;el.addEventListener("input",render)});
+ const del=document.createElement("button");del.className="light small";del.type="button";del.textContent=t.remove;del.addEventListener("click",()=>{div.remove();render()});
+ div.append(a,b);if(isExp)div.append(c);div.append(del);host.append(div);render();
+}
+function entries(type){return [...document.querySelectorAll('.entry[data-type="'+type+'"]')].map(d=>({title:d.querySelectorAll("input")[0].value.trim(),meta:d.querySelectorAll("input")[1].value.trim(),desc:type==="exp"?d.querySelector("textarea").value.trim():""}))}
+function setText(id,text){$(id).textContent=text}
+function render(){
+ const t=T[lang];
+ ["tagline","title","subtitle","personal","nameL","roleL","emailL","phoneL","cityL","webL","profile","profileL","expTitle","eduTitle","skillsTitle","skillsL","langTitle","spokenL","designTitle","templateL","pdf","sample","clear","privacy","previewTitle","pProfileTitle","pExpTitle","pEduTitle","pSkillsTitle","pLangTitle","printHint"].forEach(id=>setText(id,t[id]));
+ $("pName").textContent=val("name")||t.yourName;$("pRole").textContent=val("role")||t.yourRole;
+ $("pContact").textContent=[val("email"),val("phone"),val("city"),val("website")].filter(Boolean).join(" · ")||t.contact;
+ $("pSummary").textContent=val("summary")||t.summary;$("pSkills").textContent=val("skills")||t.skills;$("pSpoken").textContent=val("spoken")||t.spoken;
+ $("pExperiences").innerHTML="";entries("exp").forEach(e=>{const d=document.createElement("div");d.className="cvitem";const b=document.createElement("b");b.textContent=e.title||t.job;const s=document.createElement("small");s.textContent=e.meta||t.dates;const p=document.createElement("p");p.textContent=e.desc;d.append(b,s,p);$("pExperiences").append(d)});
+ $("pEducations").innerHTML="";entries("edu").forEach(e=>{const d=document.createElement("div");d.className="cvitem";const b=document.createElement("b");b.textContent=e.title||t.degree;const s=document.createElement("small");s.textContent=e.meta||t.eduDates;d.append(b,s);$("pEducations").append(d)});
+ $("paper").className="paper template-"+$("template").value;
+ document.querySelectorAll(".entry button").forEach(b=>b.textContent=t.remove);
+}
+function save(){try{const data={};["name","role","email","phone","city","website","summary","skills","spoken","template"].forEach(k=>data[k]=$(k).value);data.exp=entries("exp");data.edu=entries("edu");localStorage.setItem("cvexpress-v2",JSON.stringify(data))}catch(e){}}
+function load(data){["name","role","email","phone","city","website","summary","skills","spoken","template"].forEach(k=>{if(data[k]!==undefined)$(k).value=data[k]});$("experiences").innerHTML="";$("educations").innerHTML="";expCount=0;eduCount=0;(data.exp||[]).forEach(x=>addEntry("exp",x));(data.edu||[]).forEach(x=>addEntry("edu",x));render()}
+function allFields(){return ["name","role","email","phone","city","website","summary","skills","spoken","template"]}
+allFields().forEach(id=>$(id).addEventListener("input",()=>{render();save()}));
+$("template").addEventListener("change",()=>{render();save()});
+$("addExp").addEventListener("click",()=>{addEntry("exp");save()});$("addEdu").addEventListener("click",()=>{addEntry("edu");save()});
+$("lang").addEventListener("change",e=>{lang=e.target.value;document.documentElement.lang=lang;render()});
+$("pdf").addEventListener("click",()=>window.print());
+$("sample").addEventListener("click",()=>{load({name:"Alex Martin",role:"Assistant administratif",email:"alex.martin@email.com",phone:"+33 6 12 34 56 78",city:"Lyon, France",website:"linkedin.com/in/alexmartin",summary:"Professionnel organisé et rigoureux, avec une expérience dans l'accueil, le suivi administratif et le service client. À l'aise en équipe et motivé par l'amélioration continue.",exp:[{title:"Assistant administratif — Exemple Entreprise",meta:"2023 – 2025 · Lyon, France",desc:"Accueil et orientation des visiteurs.\nGestion des appels et des e-mails.\nClassement et mise à jour de documents."}],edu:[{title:"Baccalauréat professionnel — Lycée Exemple",meta:"2020 – 2023 · Lyon"}],skills:"Organisation, service client, communication, Microsoft Office",spoken:"Français (courant), anglais (intermédiaire), espagnol (notions)",template:"modern"});save();alert(T[lang].loaded)});
+$("clear").addEventListener("click",()=>{if(confirm(T[lang].confirm)){allFields().forEach(k=>$(k).value="");$("experiences").innerHTML="";$("educations").innerHTML="";expCount=0;eduCount=0;try{localStorage.removeItem("cvexpress-v2")}catch(e){}render()}});
+try{const saved=localStorage.getItem("cvexpress-v2");if(saved)load(JSON.parse(saved));else{addEntry("exp");addEntry("edu")}}catch(e){addEntry("exp");addEntry("edu")}render();
+</script>
+</body></html>
